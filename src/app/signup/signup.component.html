@@ -1,0 +1,167 @@
+<div class="signup-container">
+
+  <h2>Sign Up</h2>
+
+  <form [formGroup]="signupForm" (ngSubmit)="submitForm()">
+
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text" formControlName="firstName" placeholder="Enter your first name">
+
+      @if (signupForm.get('firstName')?.touched &&
+      signupForm.get('firstName')?.hasError('required')) {
+      <div class="error">
+        First Name is required.
+      </div>
+      }
+
+      @if (signupForm.get('firstName')?.touched &&
+      signupForm.get('firstName')?.hasError('pattern')) {
+      <div class="error">
+        First Name should contain only alphabets.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Last Name</label>
+      <input type="text" formControlName="lastName" placeholder="Enter your last name">
+
+      @if (signupForm.get('lastName')?.touched &&
+      signupForm.get('lastName')?.hasError('required')) {
+      <div class="error">
+        Last Name is required.
+      </div>
+      }
+
+      @if (signupForm.get('lastName')?.touched &&
+      signupForm.get('lastName')?.hasError('pattern')) {
+      <div class="error">
+        Last Name should contain only alphabets.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Enter your email">
+
+      @if (signupForm.get('email')?.touched &&
+      signupForm.get('email')?.hasError('required')) {
+      <div class="error">
+        Email is required.
+      </div>
+      }
+
+      @if (signupForm.get('email')?.touched &&
+      signupForm.get('email')?.hasError('email')) {
+      <div class="error">
+        Enter a valid email address.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="text" formControlName="phoneNumber" placeholder="Enter your phone number">
+
+      @if (signupForm.get('phoneNumber')?.touched &&
+      signupForm.get('phoneNumber')?.hasError('required')) {
+      <div class="error">
+        Phone number is required.
+      </div>
+      }
+
+      @if (signupForm.get('phoneNumber')?.touched &&
+      signupForm.get('phoneNumber')?.hasError('pattern')) {
+      <div class="error">
+        Enter a valid phone number.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="Enter your password">
+
+      @if (signupForm.get('password')?.touched &&
+      signupForm.get('password')?.hasError('required')) {
+      <div class="error">
+        Password is required.
+      </div>
+      }
+
+      @if (signupForm.get('password')?.touched &&
+      signupForm.get('password')?.hasError('minlength')) {
+      <div class="error">
+        Password must be at least 6 characters.
+      </div>
+      }
+
+      @if (signupForm.get('password')?.touched &&
+      signupForm.get('password')?.hasError('pattern')) {
+      <div class="error">
+        Password must contain an alphabet, number and special character.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Repeat Password</label>
+      <input type="password" formControlName="repeatPassword" placeholder="Repeat your password">
+
+      @if (signupForm.get('repeatPassword')?.touched &&
+      signupForm.get('repeatPassword')?.hasError('required')) {
+      <div class="error">
+        Please repeat your password.
+      </div>
+      }
+
+      @if (signupForm.get('repeatPassword')?.touched &&
+      signupForm.hasError('passwordMismatch')) {
+      <div class="error">
+        Passwords do not match.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Pincode</label>
+
+      <input type="text" formControlName="pincode" placeholder="Enter your pincode" (input)="pincodeValid = null"
+        (blur)="checkPincode()">
+
+      @if (signupForm.get('pincode')?.touched &&
+      signupForm.get('pincode')?.hasError('required')) {
+      <div class="error">
+        Pincode is required.
+      </div>
+      }
+
+      @if (signupForm.get('pincode')?.touched &&
+      signupForm.get('pincode')?.hasError('pattern')) {
+      <div class="error">
+        Pincode must contain 6 digits.
+      </div>
+      }
+
+      @if (signupForm.get('pincode')?.touched &&
+      pincodeValid === false) {
+      <div class="error">
+        Enter a valid pincode.
+      </div>
+      }
+
+      @if (pincodeValid === true) {
+      <div class="success">
+        Pincode is valid.
+      </div>
+      }
+    </div>
+
+    <button type="submit" [disabled]="signupForm.invalid || pincodeValid !== true">
+      Submit
+    </button>
+    
+  </form>
+</div>

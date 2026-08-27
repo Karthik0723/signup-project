@@ -1,0 +1,39 @@
+.signup-container {
+  width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+h2 {
+  text-align: center;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.success {
+  margin-top: 5px;
+  font-size: 13px;
+  color: green;
+}
+button {
+  width: 100%;
+  padding: 8px;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
